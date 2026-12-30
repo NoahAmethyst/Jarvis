@@ -128,8 +128,8 @@ Schema 是空对象，业务错误状态也未声明。生成客户端后必须�
 {
   "message": "请总结我们之前讨论的部署风险。",
   "user_id": "tenant-a:user-42",
-  "llm": "deepseek/deepseek-flash",
-  "reflect_llm": "deepseek/deepseek-flash"
+  "llm": "deepseek/deepseek-v4.1-flash-1214",
+  "reflect_llm": "deepseek/deepseek-v4.1-flash-1214"
 }
 ```
 
@@ -309,9 +309,9 @@ APM、UI 或下游响应。
   "config_version": "<64-character SHA-256 of the base configuration>",
   "providers": {"deepseek": {"adapter": "deepseek", "tools": true, "thinking": true}},
   "profiles": {
-    "answer": {"model": "deepseek/deepseek-flash", "default_model": "deepseek/deepseek-flash", "tools": "enabled", "thinking": "enabled"},
-    "reflection": {"model": "deepseek/deepseek-flash", "default_model": "deepseek/deepseek-flash", "tools": "disabled", "thinking": "disabled"},
-    "agent_dispatch": {"model": "deepseek/deepseek-flash", "default_model": "deepseek/deepseek-flash", "tools": "disabled", "thinking": "disabled"}
+    "answer": {"model": "deepseek/deepseek-v4.1-flash-1214", "default_model": "deepseek/deepseek-v4.1-flash-1214", "tools": "enabled", "thinking": "enabled"},
+    "reflection": {"model": "deepseek/deepseek-v4.1-flash-1214", "default_model": "deepseek/deepseek-v4.1-flash-1214", "tools": "disabled", "thinking": "disabled"},
+    "agent_dispatch": {"model": "deepseek/deepseek-v4.1-flash-1214", "default_model": "deepseek/deepseek-v4.1-flash-1214", "tools": "disabled", "thinking": "disabled"}
   }
 }
 ```
@@ -325,9 +325,9 @@ APM、UI 或下游响应。
   "revision": 0,
   "config_version": "<copy exact value from GET>",
   "models": {
-    "answer": "deepseek/deepseek-flash",
-    "reflection": "deepseek/deepseek-flash",
-    "agent_dispatch": "deepseek/deepseek-flash"
+    "answer": "deepseek/deepseek-v4.1-flash-1214",
+    "reflection": "deepseek/deepseek-v4.1-flash-1214",
+    "agent_dispatch": "deepseek/deepseek-v4.1-flash-1214"
   }
 }
 ```
@@ -345,7 +345,7 @@ thinking/tools 要求及凭据存在检查。保存不执行付费对话探测�
 必须使用相同基础配置、环境和主库；不支持异构配置副本混跑。
 
 `GET /admin/api/providers/{name}/models` 从已配置的 DeepSeek/OpenAI 兼容供应商
-获取目录，返回 `{"models": ["deepseek-flash", "..."]}`。不接受调用者指定 URL。
+获取目录，返回 `{"models": ["deepseek-v4.1-flash-1214", "..."]}`。不接受调用者指定 URL。
 Anthropic 暂不提供目录发现，使用手动模型 ID。失败可手填后重试保存。
 
 错误格式均为 `{"detail": "..."}`：401 为无效 Token，503 为管理未启用或配置

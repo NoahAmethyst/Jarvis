@@ -122,7 +122,7 @@ NO_COLOR=1 python jarvis/main.py
 关键日志采用连续的 `【类别:值】` 标签，标签值保留配置和代码中的原始标识：
 
 ```text
-【供应商:deepseek】【模型:deepseek-flash】【类型:Chat】【结果:成功】 Startup connectivity check completed
+【供应商:deepseek】【模型:deepseek-v4.1-flash-1214】【类型:Chat】【结果:成功】 Startup connectivity check completed
 【组件:web_search】【类型:Tool】【配置:TAVILY_API_KEY】【状态:未配置】 Required credential is not configured
 【节点:agent_dispatch】【Agent:ai-agent-mentor】【评分:0.86】 Agent selected
 【节点:rag_retrieve】【组件:Qdrant】【状态:降级】【错误:ResponseHandlingException】 Retrieval unavailable
@@ -347,17 +347,15 @@ HTTPS 或受保护的本地转发；不要在 URL 或 YAML 中写入真实 Token
 缓存，修改 YAML/环境变量需要重启；页面保存的模型配置无需重启。数据库覆盖
 跨 Pod 重启及镜像更新保留。现有启动探测仍检查 YAML 中的基础 Profile。
 
-截至 2026-09-10，V4.1 Flash 的正式 ID 为 `deepseek-flash`，三个默认 Chat
-Profile 均已迁移。DeepSeek 官方说明，2026-09-14 12:00（北京时间）后，
-`deepseek-v4-pro` 请求将被路由到 V4.1 Flash。详见
-[官方模型说明](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。
+三个 Chat Profile 默认使用 `deepseek-v4.1-flash-1214`。部署时请确保
+`DEEPSEEK_BASE_URL` 指向支持该模型 ID 的网关。
 SiliconFlow Embedding 配置独立，不受页面修改影响。
 
 请求级模型覆盖使用 `"provider/model_id"` 格式：
 
 | Provider | 示例 |
 |----------|------|
-| `deepseek` | `deepseek/deepseek-flash` |
+| `deepseek` | `deepseek/deepseek-v4.1-flash-1214` |
 | `siliconflow` | `siliconflow/deepseek-ai/DeepSeek-V4-Pro` |
 | `openai` | `openai/gpt-4o` |
 | `claude` | `claude/claude-opus-4-1` |
@@ -366,9 +364,9 @@ SiliconFlow Embedding 配置独立，不受页面修改影响。
 
 | 用途 | 默认值 |
 |------|--------|
-| `answer` | `deepseek/deepseek-flash`，thinking high，启用工具 |
-| `reflection` | `deepseek/deepseek-flash`，关闭 thinking 与工具 |
-| `agent_dispatch` | `deepseek/deepseek-flash`，关闭 thinking 与工具 |
+| `answer` | `deepseek/deepseek-v4.1-flash-1214`，thinking high，启用工具 |
+| `reflection` | `deepseek/deepseek-v4.1-flash-1214`，关闭 thinking 与工具 |
+| `agent_dispatch` | `deepseek/deepseek-v4.1-flash-1214`，关闭 thinking 与工具 |
 | Embedding 模型 | `siliconflow/Qwen/Qwen3-Embedding-8B` |
 
 同一协议族的新供应商只需在 `llm.yaml` 中选择

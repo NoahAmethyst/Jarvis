@@ -39,7 +39,7 @@ def test_admin_does_not_expose_credentials(client):
     with patch.object(runtime, "read_overrides", return_value=(0, {})):
         result = client.get("/admin/api/models")
     assert result.status_code == 200
-    assert result.json()["profiles"]["answer"]["model"] == "deepseek/deepseek-flash"
+    assert result.json()["profiles"]["answer"]["model"] == "deepseek/deepseek-v4.1-flash-1214"
     assert "test-provider-key" not in result.text
     assert "api_key_env" not in result.text
 
@@ -96,7 +96,7 @@ def test_restore_defaults_clears_overrides(client):
         result = client.put("/admin/api/models", json=body({}))
     assert result.status_code == 200
     save.assert_called_once_with(2, {})
-    assert result.json()["profiles"]["answer"]["model"] == "deepseek/deepseek-flash"
+    assert result.json()["profiles"]["answer"]["model"] == "deepseek/deepseek-v4.1-flash-1214"
 
 
 def test_runtime_pins_configuration_until_request_completes(client):
@@ -112,7 +112,7 @@ def test_runtime_pins_configuration_until_request_completes(client):
         with model_session():
             assert get_llm().settings.profiles["answer"].model == "deepseek/new"
         assert read.call_count == 2
-    assert admin._base_llm().settings.profiles["answer"].model == "deepseek/deepseek-flash"
+    assert admin._base_llm().settings.profiles["answer"].model == "deepseek/deepseek-v4.1-flash-1214"
 
 
 def test_session_context_propagates_into_langgraph(client):
